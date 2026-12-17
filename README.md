@@ -3,6 +3,7 @@
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
+[![CI](https://github.com/Karanchhunchha/agent-memory-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/Karanchhunchha/agent-memory-graph/actions/workflows/ci.yml)
 
 **Long-term memory for AI agents** — episodic, semantic and procedural memories that decay, reinforce, consolidate and recall through a graph. Pure Python, zero dependencies, no API key, works offline.
 
