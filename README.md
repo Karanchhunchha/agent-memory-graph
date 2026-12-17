@@ -1,6 +1,5 @@
 # 🧠 Agent Memory Graph
 
-[![CI](https://github.com/Karanchhunchha/agent-memory-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/Karanchhunchha/agent-memory-graph/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen)
