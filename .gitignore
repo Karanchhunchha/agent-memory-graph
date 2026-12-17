@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+memories.json
+dist/
+*.egg-info/
+.venv/
