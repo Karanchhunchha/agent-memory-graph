@@ -104,7 +104,7 @@ def agent_turn(store, user_msg, llm):
 
 ## 👤 Author
 
-**Karan Chhunchha** — aspiring AI engineer (M.Sc. CA & IT, HNGU) building agents, RAG and harness engineering in public.
+**Karan Chhunchha** — AI systems builder: agents, memory, harnesses. Built in public, tested like it matters.
 [GitHub](https://github.com/Karanchhunchha) · [Website](https://karanchhunchha.in) · [Blog](https://thedevharness.blogspot.com)
 
 MIT License — use it, fork it, build on it.
