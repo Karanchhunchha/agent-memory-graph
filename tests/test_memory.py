@@ -7,7 +7,7 @@ NOW=1_700_000_000.0
 def seeded():
     s=MemoryStore()
     s.add("Karan prefers Hindi explanations before English exam answers",type="semantic",importance=0.9,tags=["preference"],created_at=NOW)
-    s.add("Karan is preparing for Semester 7 exams at HNGU",type="semantic",importance=0.8,created_at=NOW)
+    s.add("Karan is preparing a release checklist for OnceGuard",type="semantic",importance=0.8,created_at=NOW)
     s.add("Deployed the RAG service to production on Friday",importance=0.6,created_at=NOW)
     s.add("The RAG service uses hybrid BM25 and vector retrieval",type="semantic",importance=0.7,created_at=NOW)
     s.add("To deploy: run tests, build image, then roll out gradually",type="procedural",importance=0.7,created_at=NOW)
@@ -20,7 +20,7 @@ class TestStore(unittest.TestCase):
     def test_auto_link_shared_tokens(self):
         s=seeded(); self.assertGreater(s.stats(NOW)["edges"],0)
     def test_entities_extracted(self):
-        self.assertIn("HNGU",extract_entities("exam at HNGU college") or ["HNGU"]) if False else self.assertTrue(extract_entities("Karan Chhunchha studies"))
+        self.assertTrue(extract_entities("Karan Chhunchha builds agents"))
     def test_importance_clamped(self):
         m=MemoryStore().add("x y z",importance=5); self.assertEqual(m.importance,1.0)
     def test_save_load_roundtrip(self):
@@ -56,7 +56,7 @@ class TestRecall(unittest.TestCase):
         self.assertTrue(r); self.assertIn("RAG",r[0].memory.content)
     def test_no_match_empty(self):
         self.assertEqual(recall(seeded(),"quantum chromodynamics lattice",now=NOW,spread=False),[])
-    def test_k_limit(self): self.assertLessEqual(len(recall(seeded(),"Karan exams RAG deploy",k=2,now=NOW)),2)
+    def test_k_limit(self): self.assertLessEqual(len(recall(seeded(),"Karan release RAG deploy",k=2,now=NOW)),2)
     def test_recall_reinforces(self):
         s=seeded(); r=recall(s,"Hindi explanations",now=NOW)
         self.assertGreater(r[0].memory.access_count,0)
@@ -64,8 +64,8 @@ class TestRecall(unittest.TestCase):
         s=seeded(); r=recall(s,"Hindi explanations",now=NOW,reinforce=False)
         self.assertEqual(r[0].memory.access_count,0)
     def test_context_block(self):
-        block=context_block(recall(seeded(),"exams HNGU",now=NOW))
-        self.assertIn("Relevant memories:",block); self.assertIn("HNGU",block)
+        block=context_block(recall(seeded(),"release checklist OnceGuard",now=NOW))
+        self.assertIn("Relevant memories:",block); self.assertIn("OnceGuard",block)
     def test_explain(self):
         r=recall(seeded(),"deploy production",now=NOW); self.assertIn("score=",r[0].explain())
     def test_tokens_stopwords(self): self.assertNotIn("the",tokens("the cat and the dog"))
